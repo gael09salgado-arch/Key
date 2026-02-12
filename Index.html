@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gael Task System</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.container{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:20px;
+    width:350px;
+    box-shadow:0 0 30px rgba(0,255,255,0.3);
+    text-align:center;
+}
+
+h1{
+    margin-bottom:20px;
+    background:linear-gradient(90deg,cyan,blue);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+button{
+    padding:10px 15px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    background:linear-gradient(90deg,#00f2fe,#4facfe);
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.timer{
+    margin-top:15px;
+    font-size:18px;
+    color:cyan;
+}
+
+.success{
+    margin-top:15px;
+    color:lime;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>GAEL TASK SYSTEM</h1>
+
+    <p><b>Tarea 1:</b> Suscribirse al canal</p>
+    <button onclick="openChannel()">Ir al Canal</button>
+
+    <p><b>Tarea 2:</b> Like + Compartir</p>
+    <button onclick="startTask()">Ir al Video</button>
+
+    <div class="timer" id="timer"></div>
+    <div class="success" id="success"></div>
+</div>
+
+<script>
+let countdown;
+let timeLeft = 120;
+
+function openChannel(){
+    window.open("https://youtube.com/@gaelsalgado-x1s?si=sgldt2ysGm5mfqrN","_blank");
+}
+
+function startTask(){
+    window.open("https://youtube.com/shorts/ZA_PFSqWKFE?si=iQEWfq704US2vPZT","_blank");
+    document.getElementById("success").innerText="";
+    timeLeft = 120;
+    countdown = setInterval(function(){
+        if(timeLeft <= 0){
+            clearInterval(countdown);
+            document.getElementById("timer").innerText="";
+            document.getElementById("success").innerText="✅ Tareas Completadas!";
+        }else{
+            document.getElementById("timer").innerText="⏳ Espera: " + timeLeft + " segundos";
+            timeLeft--;
+        }
+    },1000);
+}
+</script>
+
+</body>
+</html>
